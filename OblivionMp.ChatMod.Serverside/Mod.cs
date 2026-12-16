@@ -4,11 +4,11 @@ using ReadyM.SDK.Attributes;
 namespace OblivionMp.ChatMod.Serverside;
 
 [ModEntry]
-internal sealed partial class Mod(IDependencyContainer services)
+internal sealed partial class Mod
 {
-    private void Init()
+    private void Register(IDependencyRegistrar services)
     {
         // The handlers' own instance, so a mod that depends on chat sends through the one the clients talk to
-        services.RegisterSingleton<IChat, ChatRpcHandlers>(services.Resolve<ChatRpcHandlers>());
+        services.RegisterMapping<IChat, ChatRpcHandlers>();
     }
 }
