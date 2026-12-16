@@ -5,14 +5,14 @@ using ReadyM.SDK.Attributes;
 namespace OblivionMp.ChatMod;
 
 [ModEntry]
-internal sealed partial class Mod(IDependencyContainer services)
+internal sealed partial class Mod
 {
-    private void Init()
+    private static void Register(IDependencyContainer services)
     {
         services.RegisterSingleton<ChatPageMessages>();
-        services.RegisterSingleton<ICefRpcHandler, ChatPageMessages>(services.Resolve<ChatPageMessages>());
+        services.RegisterMapping<ICefRpcHandler, ChatPageMessages>();
 
         // The overlay's own instance, so a mod that depends on chat talks to the one on screen
-        services.RegisterSingleton<IChat, ChatOverlay>(services.Resolve<ChatOverlay>());
+        services.RegisterMapping<IChat, ChatOverlay>();
     }
 }
