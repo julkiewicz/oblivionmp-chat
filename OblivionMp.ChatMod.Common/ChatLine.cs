@@ -1,11 +1,11 @@
-using LiteNetLib.Utils;
 using ReadyM.Api.Idents;
 using ReadyM.Api.Multiplayer.Generators;
+using ReadyM.Api.Multiplayer.Serialization;
 
 namespace OblivionMp.ChatMod.Common;
 
-[DeriveINetSerializable]
-public partial struct ChatLine : INetSerializable
+[DeriveINetworkSerializable]
+public partial struct ChatLine : INetworkSerializable
 {
     public ChatLineKind Kind;
     public PlayerId Sender;
